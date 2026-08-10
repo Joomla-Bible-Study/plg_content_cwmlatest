@@ -126,6 +126,61 @@ is_same([['version', []], ['php', []]], tags('{cwmlatest} and {cwmlatest php}'),
 is_same([], tags('An email like {not_a_tag} is left alone'), 'unrelated braces are not touched');
 is_same([['version', []]], tags('{CWMLATEST}'), 'tag is case-insensitive');
 
+echo "\nextractItem() — the 1.0.0 bug\n";
+
+$article = (object) ['text' => 'hello'];
+
+// Joomla 5/6: a typed event exposing getItem(). This is what actually runs.
+$typed = new class ($article) {
+    public function __construct(private object $item)
+    {
+    }
+
+    public function getItem(): object
+    {
+        return $this->item;
+    }
+
+    public function getArguments(): array
+    {
+        return ['context' => 'com_content.article', 'subject' => $this->item, 'params' => null, 'page' => 0];
+    }
+};
+
+// The shape 1.0.0 assumed: numeric arguments. getArguments()[1] is null on the
+// real event, which is why every article silently returned early.
+$named = new class ($article) {
+    public function __construct(private object $item)
+    {
+    }
+
+    public function getArguments(): array
+    {
+        return ['context' => 'com_content.article', 'subject' => $this->item, 'params' => null, 'page' => 0];
+    }
+};
+
+$legacy = new class ($article) {
+    public function __construct(private object $item)
+    {
+    }
+
+    public function getArguments(): array
+    {
+        return ['com_content.article', $this->item, null, 0];
+    }
+};
+
+is_same($article, ArsLatest::extractItem($typed), 'typed event via getItem()');
+is_same($article, ArsLatest::extractItem($named), 'named arguments, no getItem() — the case that broke');
+is_same($article, ArsLatest::extractItem($legacy), 'legacy positional arguments still work');
+is_same(null, ArsLatest::extractItem(new class () {
+    public function getArguments(): array
+    {
+        return ['context' => 'com_content.article'];
+    }
+}), 'an event carrying no item yields null, not a crash');
+
 echo "\n";
 
 if ($failed > 0) {

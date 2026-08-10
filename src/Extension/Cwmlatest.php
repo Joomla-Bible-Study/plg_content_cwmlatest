@@ -14,6 +14,7 @@ use Cwm\Plugin\Content\Cwmlatest\Helper\ArsLatest;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Database\DatabaseAwareTrait;
+use Joomla\Event\EventInterface;
 use Joomla\Event\SubscriberInterface;
 
 \defined('_JEXEC') or die;
@@ -49,30 +50,42 @@ final class Cwmlatest extends CMSPlugin implements SubscriberInterface
     /**
      * Replace every tag in the item being prepared.
      *
-     * @param   \Joomla\Event\Event  $event  The content event
+     * @param   EventInterface  $event  The content event
      *
      * @return  void
      *
      * @since   1.0.0
      */
-    public function onContentPrepare(\Joomla\Event\Event $event): void
+    public function onContentPrepare(EventInterface $event): void
     {
-        $arguments = $event->getArguments();
-        $item      = $arguments[1] ?? null;
+        $item = ArsLatest::extractItem($event);
 
-        if (!\is_object($item) || !isset($item->text) || !\is_string($item->text)) {
+        if ($item === null) {
             return;
         }
 
-        if (stripos($item->text, '{cwmlatest') === false) {
-            return;
-        }
+        // text is what com_content assembles for a rendered article. The intro
+        // and full fields are handled too, because not every context sets text
+        // and a tag that works on the article but not in a blog teaser is worse
+        // than one that never worked.
+        foreach (['text', 'introtext', 'fulltext'] as $property) {
+            if (!isset($item->$property) || !\is_string($item->$property)) {
+                continue;
+            }
 
-        $item->text = preg_replace_callback(
-            ArsLatest::TAG_PATTERN,
-            fn (array $m): string => $this->resolve(strtolower($m[1] ?? '') ?: 'version', ArsLatest::parseOptions($m[2] ?? '')),
-            $item->text
-        ) ?? $item->text;
+            if (stripos($item->$property, '{cwmlatest') === false) {
+                continue;
+            }
+
+            $item->$property = preg_replace_callback(
+                ArsLatest::TAG_PATTERN,
+                fn (array $m): string => $this->resolve(
+                    strtolower($m[1] ?? '') ?: 'version',
+                    ArsLatest::parseOptions($m[2] ?? '')
+                ),
+                $item->$property
+            ) ?? $item->$property;
+        }
     }
 
     /**

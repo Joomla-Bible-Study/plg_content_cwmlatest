@@ -262,4 +262,50 @@ class ArsLatest
 
         return $options;
     }
+
+    /**
+     * Pull the content item out of whatever shape the event arrives in.
+     *
+     * Joomla 5/6 dispatches onContentPrepare as a typed ContentPrepareEvent
+     * whose arguments are NAMED — context, subject, params, page. Reading
+     * getArguments()[1], the way the positional signature invites, returns null,
+     * and a plugin written that way returns early on every article without ever
+     * erroring. That is exactly how 1.0.0 shipped and why the tags rendered
+     * literally on proclaim-home.html.
+     *
+     * getItem() is the documented accessor and is what core plugins use. The
+     * fallbacks exist because this plugin can also be reached from a module or
+     * a third-party dispatcher that still passes the legacy positional shape,
+     * and silently doing nothing is the one behaviour worth engineering against.
+     *
+     * @param   object  $event  The dispatched event
+     *
+     * @return  object|null  The content item, or null when there is none
+     *
+     * @since   1.0.1
+     */
+    public static function extractItem(object $event): ?object
+    {
+        if (method_exists($event, 'getItem')) {
+            $item = $event->getItem();
+
+            if (\is_object($item)) {
+                return $item;
+            }
+        }
+
+        if (!method_exists($event, 'getArguments')) {
+            return null;
+        }
+
+        $arguments = $event->getArguments();
+
+        foreach (['subject', 1] as $key) {
+            if (isset($arguments[$key]) && \is_object($arguments[$key])) {
+                return $arguments[$key];
+            }
+        }
+
+        return null;
+    }
 }
