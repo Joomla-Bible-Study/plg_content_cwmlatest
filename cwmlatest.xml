@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="content" method="upgrade">
+    <name>plg_content_cwmlatest</name>
+    <author>Christian Web Ministries</author>
+    <authorEmail>info@christianwebministries.org</authorEmail>
+    <authorUrl>https://www.christianwebministries.org</authorUrl>
+    <copyright>(C) Christian Web Ministries. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <version>1.0.0</version>
+    <creationDate>2026-08</creationDate>
+    <description>PLG_CONTENT_CWMLATEST_XML_DESCRIPTION</description>
+    <namespace path="src">Cwm\Plugin\Content\Cwmlatest</namespace>
+
+    <files>
+        <folder plugin="cwmlatest">services</folder>
+        <folder>src</folder>
+        <folder>language</folder>
+    </files>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.plg_content_cwmlatest.ini</language>
+        <language tag="en-GB">en-GB/en-GB.plg_content_cwmlatest.sys.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="category_id"
+                    type="number"
+                    label="PLG_CONTENT_CWMLATEST_FIELD_CATEGORY_ID_LABEL"
+                    description="PLG_CONTENT_CWMLATEST_FIELD_CATEGORY_ID_DESC"
+                    default="1"
+                    min="1"
+                />
+                <field
+                    name="fallback"
+                    type="text"
+                    label="PLG_CONTENT_CWMLATEST_FIELD_FALLBACK_LABEL"
+                    description="PLG_CONTENT_CWMLATEST_FIELD_FALLBACK_DESC"
+                    default=""
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
