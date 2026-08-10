@@ -1,0 +1,70 @@
+<!-- CWM Scripture Links — article body.
+     Paste into a Joomla article. Every version, date and requirement below is a
+     {cwmlatest} tag reading ARS category 5, so this page cannot fall behind a
+     release. Nothing here needs editing when a version ships. -->
+
+<p><strong>CWM Scripture Links</strong> turns Bible references in your Joomla articles into
+linked, looked-up passages — without leaving the editor.</p>
+
+<p>The current stable release is <strong>v{cwmlatest category=5}</strong>, released
+{cwmlatest date category=5}, compatible with Joomla {cwmlatest joomla category=5} and
+PHP {cwmlatest php category=5}.</p>
+
+<p><a class="btn btn-primary" href="{cwmlatest download category=5}">Download CWM Scripture Links
+{cwmlatest version category=5}</a> <small>({cwmlatest size category=5})</small></p>
+
+<h3>How it works</h3>
+
+<p>Wrap a reference in your article and Scripture Links does the rest:</p>
+
+<pre>Today we are reading {scripture}John 3:16{/scripture}.</pre>
+
+<p>Both <code>{scripture}</code> and <code>{bible}</code> tags are recognised, and you can name a
+translation inline — <code>{scripture kjv}Romans 8:28{/scripture}</code>. Auto-detect mode will
+find untagged references such as “Luke 7:36-38” on its own, so existing articles need no editing.</p>
+
+<h3>Four ways to show a passage</h3>
+
+<ul>
+    <li><strong>Inline link</strong> — the reference becomes a link to the passage.</li>
+    <li><strong>Tooltip</strong> — the text appears on hover, leaving the page as it reads.</li>
+    <li><strong>Inline text</strong> — the passage is printed in place.</li>
+    <li><strong>Popup</strong> — the passage opens in its own window.</li>
+</ul>
+
+<h3>Where the text comes from</h3>
+
+<p>Passages are served by whichever provider you configure, in this order:</p>
+
+<ul>
+    <li><strong>Local storage</strong> — download a translation once and serve it from your own
+    database. Works with no internet connection and no third-party request.</li>
+    <li><strong>GetBible.net</strong> — free public API, no key required.</li>
+    <li><strong>API.Bible</strong> — a large translation catalogue; needs a free API key.</li>
+</ul>
+
+<p>Results are cached, so a passage that appears on every page of your site is fetched once.
+Enabling GDPR mode disables the external providers entirely and serves only what you have
+stored locally.</p>
+
+<h3>What the package installs</h3>
+
+<ul>
+    <li><strong>CWM Scripture Library</strong> — the shared engine: providers, parsing, rendering
+    and translation management. Also used by Proclaim and Living Word, so installing it twice
+    is never necessary.</li>
+    <li><strong>Content plugin</strong> — processes the tags in your articles.</li>
+    <li><strong>Task plugin</strong> — downloads Bible translations in the background, instead of
+    adding around forty seconds to an install.</li>
+    <li><strong>System plugin</strong> — shared setup and compatibility checks.</li>
+</ul>
+
+<h3>Requirements</h3>
+
+<ul>
+    <li>Joomla {cwmlatest joomla category=5}</li>
+    <li>PHP {cwmlatest php category=5}</li>
+</ul>
+
+<p>Source code and issue tracker:
+<a href="https://github.com/Joomla-Bible-Study/CWMScriptureLinks">github.com/Joomla-Bible-Study/CWMScriptureLinks</a></p>

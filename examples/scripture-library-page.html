@@ -1,0 +1,57 @@
+<!-- CWM Scripture Library — article body.
+     Paste into a Joomla article. Every version, date and requirement below is a
+     {cwmlatest} tag reading ARS category 6, so this page cannot fall behind a
+     release. Nothing here needs editing when a version ships. -->
+
+<p><strong>CWM Scripture Library</strong> is the shared Bible engine behind Christian Web
+Ministries' extensions. It is a Joomla library, not a component: it has no screens of its own,
+and it is installed because something else needs it.</p>
+
+<p>The current stable release is <strong>v{cwmlatest category=6}</strong>, released
+{cwmlatest date category=6}, compatible with Joomla {cwmlatest joomla category=6} and
+PHP {cwmlatest php category=6}.</p>
+
+<p><a class="btn btn-primary" href="{cwmlatest download category=6}">Download CWM Scripture Library
+{cwmlatest version category=6}</a> <small>({cwmlatest size category=6})</small></p>
+
+<div class="alert alert-info">
+    <p><strong>Most people should not install this on its own.</strong> It arrives automatically
+    with <a href="/scripture-links.html">CWM Scripture Links</a> and with
+    <a href="/proclaim-home.html">Proclaim</a>. Download it directly only if you are building
+    against it, or repairing an install.</p>
+</div>
+
+<h3>What it provides</h3>
+
+<ul>
+    <li><strong>Reference parsing</strong> — reads a human reference such as “Luke 7:36-38” and
+    turns it into a structured range, and back again.</li>
+    <li><strong>Passage retrieval</strong> — a provider system covering locally stored
+    translations, GetBible.net and API.Bible, chosen automatically by which translation you
+    asked for.</li>
+    <li><strong>Caching</strong> — retrieved passages are stored with a time-to-live, so a
+    reference used across a site costs one request.</li>
+    <li><strong>Rendering</strong> — passages as inline text, a collapsible block, a tooltip or a
+    popup.</li>
+    <li><strong>Translation management</strong> — download whole translations into your own
+    database for offline and GDPR-safe use.</li>
+</ul>
+
+<h3>Shared, deliberately</h3>
+
+<p>Proclaim, CWM Scripture Links and Living Word all read scripture through this one library.
+That is why removing any one of them leaves the library and your downloaded translations in
+place: another extension may still be using them, and a downloaded Bible can run to hundreds of
+megabytes.</p>
+
+<h3>For developers</h3>
+
+<p>The library registers the <code>CWM\Library\Scripture</code> namespace and is safe to depend on
+from any Joomla extension. Consumers register themselves so the library knows when it is still
+needed.</p>
+
+<ul>
+    <li>Requirements: Joomla {cwmlatest joomla category=6}, PHP {cwmlatest php category=6}</li>
+    <li>Source code:
+    <a href="https://github.com/Joomla-Bible-Study/lib_cwmscripture">github.com/Joomla-Bible-Study/lib_cwmscripture</a></li>
+</ul>
