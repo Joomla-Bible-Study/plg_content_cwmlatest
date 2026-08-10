@@ -1,0 +1,4 @@
+# Build output — attached to the GitHub release instead, so the artifact
+# always carries the version it was built from.
+plg_content_cwmlatest.zip
+.DS_Store
