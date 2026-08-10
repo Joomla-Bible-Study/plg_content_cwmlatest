@@ -167,7 +167,14 @@ class ArsLatest
         $versions = [];
 
         foreach ($titles as $title) {
-            if (preg_match('/^' . preg_quote($platform, '/') . '\s*v?([0-9]+(?:\.[0-9]+)*)/i', trim($title), $m) === 1) {
+            // Tolerant of how the platform is actually written on a release
+            // server: "Joomla! 5" carries an exclamation mark, "Joomla 5.x" a
+            // wildcard suffix, and either would fail a strict prefix match. The
+            // live site rendered an empty Joomla version for exactly this
+            // reason while PHP resolved fine.
+            $pattern = '/^' . preg_quote($platform, '/') . '[!\s:.\-]*v?([0-9]+(?:\.[0-9]+)*)/i';
+
+            if (preg_match($pattern, trim($title), $m) === 1) {
                 $versions[] = $m[1];
             }
         }

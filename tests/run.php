@@ -99,6 +99,14 @@ is_same(null, ArsLatest::minimumFor($titles, 'WordPress'), 'a platform with no e
 is_same('8.9', ArsLatest::minimumFor(['PHP 8.10', 'PHP 8.9'], 'PHP'), '8.9 is lower than 8.10 — not a string sort either');
 is_same(null, ArsLatest::minimumFor(['Some Environment'], 'PHP'), 'a title with no version is ignored, not guessed at');
 
+// How the platform is really spelled on a release server. The live site showed
+// an empty Joomla version because "Joomla!" failed a strict prefix match.
+is_same('5', ArsLatest::minimumFor(['Joomla! 5', 'Joomla! 6'], 'Joomla'), 'Joomla! with the exclamation mark');
+is_same('5', ArsLatest::minimumFor(['Joomla 5.x', 'Joomla 6.x'], 'Joomla'), 'a 5.x wildcard suffix');
+is_same('5.1', ArsLatest::minimumFor(['Joomla 5.1+', 'Joomla 6.0'], 'Joomla'), 'a 5.1+ floor');
+is_same('8.3', ArsLatest::minimumFor(['PHP: 8.3', 'PHP: 8.4'], 'PHP'), 'a colon after the platform');
+is_same('5', ArsLatest::minimumFor(['Joomla - 5', 'Joomla - 6'], 'Joomla'), 'a dash separator');
+
 echo "\nTAG_PATTERN\n";
 
 /**
